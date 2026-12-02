@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hoshi Aquarium — Starlit Genshin Observatory</title>
-  <meta name="description" content="A midnight rooftop rain observatory showcasing animated Genshin Impact heroines under neon starlight." />
+  <meta name="description" content="A midnight rooftop rain observatory showcasing Genshin Impact heroines under neon starlight and jellyfish lanterns." />
   <meta property="og:title" content="Hoshi Aquarium — Starlit Genshin Observatory" />
   <meta property="og:description" content="Interactive midnight rain observatory featuring Genshin Impact heroines." />
   <meta property="og:type" content="website" />
@@ -12,157 +12,75 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230D1326'/%3E%3Cpath d='M32 10 L37.5 26.5 L54 32 L37.5 37.5 L32 54 L26.5 37.5 L10 32 L26.5 26.5 Z' fill='%235CE1E6'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FF6B9D'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --night: #0D1326;
-      --cyan: #5CE1E6;
-      --rose: #FF6B9D;
-      --starlight: #F2F5FF;
-      --glass: rgba(18, 26, 52, 0.58);
-      --border: rgba(92, 225, 230, 0.28);
-    }
-
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html,
-    body {
-      height: 100%;
-      background-color: var(--night);
-      color: var(--starlight);
-      font-family: 'Outfit', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
-    }
-
-    .observatory-stage {
-      position: relative;
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      padding: 2rem;
-      background:
-        radial-gradient(circle at 20% 20%, rgba(92, 225, 230, 0.16), transparent 42%),
-        radial-gradient(circle at 82% 76%, rgba(255, 107, 157, 0.18), transparent 45%),
-        linear-gradient(170deg, #090d1b 0%, var(--night) 55%, #121833 100%);
-    }
-
-    .brand-whisper {
-      position: fixed;
-      top: 1.5rem;
-      left: 1.75rem;
-      z-index: 2;
-    }
-
-    .brand-whisper h1 {
-      font-family: 'Syne', system-ui, sans-serif;
-      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--starlight);
-    }
-
-    .brand-whisper p {
-      margin-top: 0.2rem;
-      font-size: 0.9rem;
-      color: rgba(242, 245, 255, 0.72);
-    }
-
-    .prism-portal {
-      position: relative;
-      max-width: 30rem;
-      width: 100%;
-      padding: 2.25rem 2rem;
-      border-radius: 28px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      text-align: center;
-      box-shadow:
-        0 24px 70px rgba(4, 7, 18, 0.65),
-        inset 0 1px 0 rgba(242, 245, 255, 0.15);
-    }
-
-    .star-sigil {
-      width: 56px;
-      height: 56px;
-      margin: 0 auto 1.25rem;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(92, 225, 230, 0.22), rgba(255, 107, 157, 0.12));
-      border: 1px solid rgba(255, 107, 157, 0.45);
-      animation: floatPulse 4.5s ease-in-out infinite;
-    }
-
-    .prism-portal h2 {
-      font-family: 'Syne', system-ui, sans-serif;
-      font-size: clamp(1.5rem, 3.2vw, 2.1rem);
-      line-height: 1.18;
-      margin-bottom: 0.85rem;
-      color: var(--starlight);
-    }
-
-    .prism-portal p {
-      font-size: 1rem;
-      line-height: 1.65;
-      color: rgba(242, 245, 255, 0.84);
-    }
-
-    .accent-cyan {
-      color: var(--cyan);
-      font-weight: 500;
-    }
-
-    .accent-rose {
-      color: var(--rose);
-      font-weight: 500;
-    }
-
-    @keyframes floatPulse {
-      0%, 100% {
-        transform: translateY(0) scale(1);
-        box-shadow: 0 0 24px rgba(92, 225, 230, 0.25);
-      }
-      50% {
-        transform: translateY(-6px) scale(1.04);
-        box-shadow: 0 0 36px rgba(255, 107, 157, 0.38);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .star-sigil {
-        animation: none;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;600;700&family=Syne:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+  <div class="sky-vignette" aria-hidden="true"></div>
+
   <header class="brand-whisper">
     <h1>Hoshi Aquarium</h1>
-    <p>Midnight rain &amp; starlight observatory</p>
+    <p id="whisper-line">Midnight rain &amp; starlight observatory</p>
   </header>
 
-  <main class="observatory-stage">
-    <section class="prism-portal" aria-label="Observatory Welcome">
-      <div class="star-sigil" aria-hidden="true">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-          <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" fill="#5CE1E6" />
-          <circle cx="12" cy="12" r="2.6" fill="#FF6B9D" />
-        </svg>
+  <main class="observatory-viewport">
+    <section class="orbit-halo" aria-label="Featured Genshin Impact Heroine">
+      <div class="orbit-ring" aria-hidden="true"></div>
+      <div id="orbit-nodes" class="orbit-nodes" aria-label="Nearby heroines"></div>
+
+      <div id="heroine-stage" class="heroine-stage">
+        <div class="heroine-aura" aria-hidden="true"></div>
+        <div class="heroine-art-wrap">
+          <img id="heroine-img" class="heroine-art" alt="Genshin Impact Heroine" />
+        </div>
       </div>
-      <h2>The Rooftop Glass Is Set</h2>
-      <p>
-        Your <span class="accent-cyan">Hoshi Aquarium</span> observatory is live.
-        Next, we will awaken the <span class="accent-rose">neon rain sky</span> and invite Genshin Impact heroines onto the starlight stage.
-      </p>
     </section>
   </main>
+
+  <section class="heroine-plaque" aria-live="polite">
+    <div class="plaque-meta">
+      <span id="heroine-element" class="element-badge">Hydro</span>
+      <span id="heroine-rarity" class="rarity-stars" aria-label="5 Star">★★★★★</span>
+      <span id="heroine-nation" class="nation-tag">Fontaine</span>
+    </div>
+    <h2 id="heroine-name" class="heroine-name">Furina</h2>
+    <p id="heroine-title" class="heroine-title">Endless Solo of Solitude</p>
+    <div class="plaque-actions">
+      <button id="btn-love" class="pill-btn" type="button" aria-pressed="false">Save Starlight</button>
+      <button id="btn-art-mode" class="pill-btn" type="button">Art: Splash</button>
+      <button id="btn-wish" class="pill-btn" type="button">Star Wish</button>
+    </div>
+  </section>
+
+  <aside class="prism-dock" aria-label="Rain and Wind Prism">
+    <span class="prism-label">Rain Prism</span>
+    <div id="prism-pad" class="prism-pad" role="slider" aria-label="Drag to bend neon rain and wind" tabindex="0">
+      <div class="prism-crosshair" aria-hidden="true"></div>
+      <div id="prism-orb" class="prism-orb" aria-hidden="true"></div>
+    </div>
+  </aside>
+
+  <nav class="constellation-nav" aria-label="Observatory Navigation">
+    <button id="nav-prev" class="nav-ring-btn" type="button" aria-label="Previous heroine">&lsaquo;</button>
+    <button id="nav-stage" class="nav-ring-btn is-active" type="button">Stage</button>
+    <button id="nav-cast" class="nav-ring-btn" type="button">Cast</button>
+    <button id="nav-saved" class="nav-ring-btn" type="button">Saved</button>
+    <button id="nav-next" class="nav-ring-btn" type="button" aria-label="Next heroine">&rsaquo;</button>
+  </nav>
+
+  <section id="cast-overlay" class="cast-overlay" aria-hidden="true" aria-label="Genshin Heroines Gallery">
+    <div class="cast-header">
+      <h2 id="cast-heading">All Genshin Heroines</h2>
+      <div class="cast-controls">
+        <input id="cast-search" class="cast-search" type="search" placeholder="Search heroine or nation..." aria-label="Search heroines" />
+        <button id="cast-close" class="pill-btn" type="button">Return to Sky</button>
+      </div>
+    </div>
+    <div id="element-filters" class="element-filters" aria-label="Filter by element"></div>
+    <div id="cast-grid" class="cast-grid"></div>
+  </section>
+
+  <script type="module" src="./gallery-app.js"></script>
 </body>
 </html>
